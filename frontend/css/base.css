@@ -1,0 +1,294 @@
+/* ==========================================================================
+   WB Dimsum — reset, tipografi, utilitas
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--dark-surface);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--dark-surface);
+  color: var(--dark-on-surface);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.5;
+  letter-spacing: 0.15px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+figure,
+dl,
+dd {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Fokus keyboard yang terlihat */
+:focus {
+  outline: none;
+}
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+.btn:focus-visible,
+.pill:focus-visible,
+.chip:focus-visible,
+.qty__btn:focus-visible,
+.icon-btn:focus-visible {
+  border-radius: var(--radius-full);
+}
+
+::selection {
+  background: var(--dark-primary);
+  color: var(--dark-on-primary);
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-full);
+  background: var(--dark-primary);
+  color: var(--dark-on-primary);
+  font-weight: 700;
+  font-size: 0.875rem;
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Wadah halaman */
+.container {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+/* ---- Skala tipografi Stitch ---- */
+.t-display-lg {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-display-lg);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+}
+.t-display-md {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-display-md);
+  line-height: 1.1;
+  letter-spacing: -0.017em;
+}
+.t-headline-lg {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-headline-lg);
+  line-height: 1.15;
+  letter-spacing: -0.0125em;
+}
+.t-headline-md {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-headline-md);
+  line-height: 1.2;
+  letter-spacing: -0.009em;
+}
+.t-title-lg {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+.t-title-md {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.5;
+  letter-spacing: 0.1px;
+}
+.t-body-lg {
+  font-size: 1rem;
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+.t-body-md {
+  font-size: 1rem;
+  line-height: 1.5;
+  letter-spacing: 0.15px;
+}
+.t-body-sm {
+  font-size: 0.875rem;
+  line-height: 1.43;
+  letter-spacing: 0.2px;
+}
+.t-label-lg {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.875rem;
+  line-height: 1.43;
+  letter-spacing: 0.4px;
+}
+.t-label-md {
+  font-family: var(--font-label);
+  font-weight: 500;
+  font-size: 0.75rem;
+  line-height: 1.33;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+@media (min-width: 768px) {
+  .t-body-lg {
+    font-size: 1.125rem;
+    line-height: 1.56;
+  }
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+/* Cormorant memakai angka old-style secara bawaan ("1" tampak seperti "I", "0" seperti "o").
+   Angka lining menjaga harga dan statistik tetap terbaca. */
+.t-display-lg,
+.t-display-md,
+.t-headline-lg,
+.t-headline-md,
+.dish__name,
+.dish__price {
+  font-variant-numeric: lining-nums;
+}
+.balance {
+  text-wrap: balance;
+}
+.pretty {
+  text-wrap: pretty;
+}
+
+/* Teks berbeda per ukuran layar (mobile.html memakai salinan yang lebih ringkas) */
+.only-md {
+  display: none;
+}
+@media (min-width: 768px) {
+  .only-md {
+    display: revert;
+  }
+  .only-sm {
+    display: none;
+  }
+}
+
+/* Konteks warna: menentukan warna fokus & teks dasar */
+.stage-dark {
+  --focus: var(--accent);
+  background: var(--dark-surface);
+  color: var(--dark-on-surface);
+}
+.stage-dark-low {
+  --focus: var(--accent);
+  background: var(--dark-surface-container-low);
+  color: var(--dark-on-surface);
+}
+.stage-light {
+  --focus: var(--light-secondary);
+  background: var(--light-surface);
+  color: var(--light-on-surface);
+}
+.stage-light-low {
+  --focus: var(--light-secondary);
+  background: var(--light-surface-container-low);
+  color: var(--light-on-surface);
+}
+
+.kicker {
+  /* label kecil huruf kapital ala Stitch */
+  display: inline-block;
+}
+.kicker--dark {
+  color: var(--dark-secondary);
+  letter-spacing: 0.15em;
+}
+.kicker--light {
+  color: var(--light-secondary);
+  letter-spacing: 0.15em;
+}
+
+/* Perilaku scroll untuk target anchor di bawah header tetap */
+section[id],
+footer[id] {
+  scroll-margin-top: calc(var(--header-h) - 1rem);
+}

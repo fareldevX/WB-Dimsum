@@ -1,0 +1,26 @@
+# Environment files
+.env
+.env.*
+!.env.example
+!backend/.env.example
+
+# Vercel
+.vercel
+
+# Build & binary artifacts
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+dist/
+build/
+
+# Dependencies & caches
+node_modules/
+
+# OS & editor
+.DS_Store
+Thumbs.db

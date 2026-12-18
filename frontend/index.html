@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="id" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WB Dimsum — Cinematic 3D Culinary Experience</title>
+  <meta name="description" content="Pengalaman kuliner dimsum 3D interaktif WB Dimsum. Lihat menu hangat, harga transparan, dan pesan langsung via WhatsApp.">
+  <meta name="theme-color" content="#141310">
+  <!-- Production (Vercel): kosong = same-origin (/api/v1/dimsum). Isi URL penuh jika backend di host terpisah. -->
+  <meta name="wb-api-base" content="">
+  <script>document.documentElement.className = document.documentElement.className.replace("no-js", "js");</script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23efbc9b'/%3E%3Cpath d='M7 15h18a9 9 0 0 1-18 0z' fill='%23482911'/%3E%3C/svg%3E">
+
+  <link rel="preload" href="assets/img/hero.webp" as="image" type="image/webp">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/motion.css">
+</head>
+<body>
+
+  <!-- Sprite ikon (inline agar tidak butuh font/permintaan tambahan dan tetap jalan via file://) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-bowl" viewBox="0 0 24 24"><path d="M3 12h18a9 9 0 0 1-18 0z"/><path d="M8 8.5c0-1.6 1-1.6 1-3.2M12 8.5c0-1.6 1-1.6 1-3.2M16 8.5c0-1.6 1-1.6 1-3.2"/></symbol>
+      <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5.5 8h13l1 12.5h-15z"/><path d="M9 8a3 3 0 0 1 6 0"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M7 3v6a2 2 0 0 0 4 0V3M9 3v18M17 21V3c-2.2 1-3.2 3.6-3.2 6.5S14.8 14 17 14"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+      <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.5V4.5h8l9 9-8 8z"/><circle cx="8" cy="9" r="1.2"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9.5L4 20.5z"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11.2A7 7 0 0 0 5 9.800C5 14.900 12 21 12 21z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0 2 5.3M20 4v7h-7"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5h.01"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#konten">Lompat ke konten</a>
+
+  <!-- ===================== Header ===================== -->
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="pill logo-pill" href="#beranda" aria-label="WB Dimsum, kembali ke beranda">
+        <span class="logo-mark"><svg class="icon" aria-hidden="true"><use href="#i-bowl"/></svg></span>
+        <span class="logo-text t-title-md">WB DIMSUM</span>
+      </a>
+
+      <nav class="pill nav-pill site-nav" aria-label="Navigasi utama">
+        <a class="t-label-lg" href="#beranda" aria-current="true">Home</a>
+        <a class="t-label-lg" href="#tentang">About</a>
+        <a class="t-label-lg" href="#menu">Menu</a>
+        <a class="t-label-lg" href="#kontak">Contact</a>
+      </nav>
+
+      <a class="btn btn--dark btn--sm header-menu t-label-lg" href="#menu">Menu</a>
+      <button id="header-cart" type="button" class="btn btn--dark header-cart t-label-lg" aria-controls="order-drawer" aria-expanded="false">
+        <svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg>
+        <span id="header-cart-label">Pesanan (1)</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="konten">
+
+    <!-- ===================== I. Hero ===================== -->
+    <section id="beranda" class="hero stage-dark" aria-labelledby="hero-title">
+      <div class="hero__bg">
+        <picture>
+          <source type="image/webp" srcset="assets/img/hero.webp">
+          <img src="assets/img/hero.jpg" width="1376" height="768" fetchpriority="high" decoding="async"
+               alt="Kukusan bambu WB Dimsum dengan siomay dan hakau hangat di ruang studio gelap">
+        </picture>
+      </div>
+      <div class="hero__shade" aria-hidden="true"></div>
+      <canvas id="steam" class="hero__steam" aria-hidden="true"></canvas>
+
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <span class="kicker kicker--dark t-label-md">KEMANG SELATAN • KUKUSAN ARTISANAL</span>
+          <h1 id="hero-title" class="t-display-lg balance">
+            Seni Kukus dalam <br class="only-md"><em>Setiap Lipatan</em>
+          </h1>
+          <p class="t-body-lg pretty">
+            <span class="only-md">Dimsum buatan tangan setiap pagi dari daging paha ayam &amp; udang segar pilihan. Nikmati selagi mengepul hangat—pesan langsung ke dapur kami via WhatsApp.</span>
+            <span class="only-sm">Dimsum buatan tangan dengan ayam &amp; udang segar. Cek harga transparan dan pesan langsung via WhatsApp.</span>
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--dark btn--lg t-label-lg" href="#menu">
+              <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+              <span>Jelajahi Menu</span>
+            </a>
+            <a class="btn btn--ghost btn--lg t-label-lg" href="https://wa.me/6281288994455?text=Halo%20WB%20Dimsum%2C%20saya%20ingin%20memesan%20dimsum." target="_blank" rel="noopener noreferrer">
+              <span>Pesan via WhatsApp<span class="sr-only"> (membuka tab baru)</span></span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero__cue-wrap">
+          <a class="hero__cue hero__cue-link" href="#tentang">
+            <span class="t-label-md">GULIR KE CERITA KUKUSAN</span>
+            <span class="hero__cue-circle"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== II. Craft ===================== -->
+    <section id="tentang" class="craft stage-dark-low" aria-labelledby="craft-title">
+      <div class="container craft__inner">
+        <div class="craft__media" data-tilt>
+          <div class="media shadow-dark" data-placeholder="Hakau udang kristal &amp; chili oil">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBFBkXopALt3wuxDavonei7ollAUraGHJu-jtoiGlcTuWhxJy1O1IvT4VvemddCG8-zO3A-GeokCXFsVIu1jNXkIm1p0G7drzK1M6hjBO3RCzraGVNmznyDY8Qy9HYD_OOao7ch8o-3QCKnt0EFtaHFvfOIIDIoVuGaRgJswQ9PN0yrbFOy5ACppwP-OLoYPc3inZP6roDDQWApGHIL4j2bU821aQ6cqaFfSRDw1FoFSBP5w5UAtEdwy36BnOJcZ19-" data-local="assets/img/craft_macro.jpg" width="800" height="600" loading="lazy" decoding="async"
+                 alt="Hakau udang kristal dan sendok keramik berisi chili oil khas WB Dimsum">
+          </div>
+        </div>
+        <div class="craft__copy">
+          <span class="kicker kicker--dark t-label-md">TEKSTUR &amp; PRESISI</span>
+          <h2 id="craft-title" class="t-display-md balance">Kulit Tipis, Isian Padat, Tanpa Kompromi.</h2>
+          <p class="t-body-lg pretty">
+            <span class="only-md">Setiap lipatan kulit hakau dan balutan siomay dibentuk manual setiap pagi. Dipadukan dengan chili oil sangrai rumahan yang gurih dan pedas beraroma.</span>
+            <span class="only-sm">Dibentuk manual setiap pagi, dipadukan dengan chili oil sangrai rumahan.</span>
+          </p>
+          <div class="stats">
+            <div class="stat">
+              <span class="stat__value t-headline-lg tabular">12 Lipatan</span>
+              <span class="stat__label t-body-sm">Standar lipatan hakau manual</span>
+            </div>
+            <div class="stat">
+              <span class="stat__value t-headline-lg tabular">Rp20rb</span>
+              <span class="stat__label t-body-sm">Mulai per porsi hangat</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="band band--to-light" aria-hidden="true"></div>
+
+    <!-- ===================== III. Menu ===================== -->
+    <section id="menu" class="menu stage-light" aria-labelledby="menu-title">
+      <div class="container">
+
+        <div class="menu__head">
+          <div class="menu__title-block">
+            <span class="kicker kicker--light t-label-md">MENU <span class="only-sm">&amp; HARGA</span><span class="only-md">&amp; HARGA TRANSPARAN</span></span>
+            <h2 id="menu-title" class="t-display-md balance">Kukusan Pilihan Hari Ini</h2>
+          </div>
+          <p id="menu-count" class="menu__count t-label-md tabular">5 MENU PILIHAN</p>
+        </div>
+
+        <div class="menu-toolbar">
+          <div class="filters" role="group" aria-label="Filter kategori menu">
+            <button type="button" class="chip t-label-lg" data-filter="all" aria-pressed="true">Semua</button>
+            <button type="button" class="chip t-label-lg" data-filter="kukus" aria-pressed="false">Kukus Klasik</button>
+            <button type="button" class="chip t-label-lg" data-filter="renyah" aria-pressed="false">Goreng &amp; Renyah</button>
+            <button type="button" class="chip t-label-lg" data-filter="paket" aria-pressed="false">Paket Hemat</button>
+          </div>
+          <div class="menu-search" role="search" aria-label="Cari menu dimsum">
+            <svg class="icon menu-search__icon" aria-hidden="true"><use href="#i-search"/></svg>
+            <label class="sr-only" for="menu-search-input">Cari menu dimsum</label>
+            <input id="menu-search-input" class="menu-search__input t-body-md" type="search" placeholder="Cari siomay, hakau, udang..." autocomplete="off">
+            <button id="menu-search-clear" class="menu-search__clear" type="button" aria-label="Hapus pencarian" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+            </button>
+          </div>
+        </div>
+        <p id="filter-status" class="sr-only" role="status" aria-live="polite"></p>
+
+        <div id="menu-state" class="menu-state" aria-live="polite" hidden></div>
+
+        <div class="menu__list">
+
+          <!-- Siomay -->
+          <article class="dish dish--feature" data-product data-id="siomay" data-name="Siomay Ayam Udang" data-price="24000" data-category="kukus"
+                   data-detail="Perpaduan paha ayam giling &amp; udang cincang segar dengan topping tobiko. Isi 4 pcs/porsi, termasuk saus chili oil.">
+            <div class="dish__media" data-tilt>
+              <div class="media media--warm shadow-warm" data-placeholder="Siomay Ayam Udang">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAJP2nYNp7MApLW93NfyRlFSeLm0Mf6OPEsaQ_4dYZlnKm3m-tm6wFS9mxv3O15uoHtBoA3y3Sf5yfpAvananC2u9M6GKqEdxEkRfGXfqWDY3NlNDJNGD-KxdX2CKI8CZwwKobM83SEnBtwJ2-I0xpxaAnlQTsF1GeUqfmGOR2I7vD5j-iYCQf19ly8WmeEdzVcIfPDHj05o_u7KKbO10QGYR0-nd-VSENzZP6AvjRSOE_lnoOhJscWtYCCU3Vzd_8" data-local="assets/img/signature_siomay_plate.jpg" width="800" height="600" loading="lazy" decoding="async"
+                     alt="Siomay Ayam Udang dengan taburan tobiko">
+              </div>
+            </div>
+            <div class="dish__info">
+              <span class="dish__kicker t-label-md">TERLARIS<span class="only-md"> • 4 PCS / PORSI</span></span>
+              <div class="dish__head">
+                <h3 class="dish__name">Siomay Ayam Udang</h3>
+                <span class="dish__price tabular">Rp24.000</span>
+              </div>
+              <p class="dish__desc t-body-sm pretty">
+                <span class="only-md">Perpaduan paha ayam giling dan udang cincang segar dengan topping tobiko renyah, disajikan dengan saus chili oil khas.</span>
+                <span class="only-sm">Isian ayam &amp; udang segar dengan tobiko. 4 pcs/porsi.</span>
+              </p>
+              <div class="dish__actions">
+                <button type="button" class="link-detail t-label-lg" data-open-detail="siomay">Lihat Detail</button>
+                <div class="qty" role="group" aria-label="Jumlah Siomay Ayam Udang">
+                  <button type="button" class="qty__btn" data-qty-minus="siomay" aria-label="Kurangi Siomay"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button>
+                  <span class="qty__val tabular" data-qty-display="siomay" aria-hidden="true">1</span>
+                  <button type="button" class="qty__btn qty__btn--plus" data-qty-plus="siomay" aria-label="Tambah Siomay"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Hakau -->
+          <article class="dish dish--feature dish--flip" data-product data-id="hakau" data-name="Hakau Udang Kristal" data-price="28000" data-category="kukus"
+                   data-detail="Kulit tang mien transparan kenyal membungkus udang utuh manis alami. Isi 4 pcs/porsi, termasuk dimsum sauce.">
+            <div class="dish__media" data-tilt>
+              <div class="media media--warm shadow-warm" data-placeholder="Hakau Udang Kristal">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrC_2jUd8-bk6jAbBLeBOdLtttdwOTjuF3TGkiQOx_Y21OBs-_ibAbVfdlFiveFuRRF4crem09SDmIlqvnGx3FnUPdGSqTMQ0gIC-O3KTAckqDRN5rkEh6K5gB30dG1hIItfA7_Y5X4DKGjI9_1mDtzak0tw2EBBDrfO56QG-W1lPGpmdQ2Ea8O2-ochuLmQGsz-JJiAEhuOSvtQ0xh9U_iofapT5eJgXxGncZwAvqkLuIrsY33IH-4qsgusl8E" data-local="assets/img/menu_hakau_kristal.jpg" width="800" height="600" loading="lazy" decoding="async"
+                     alt="Hakau Udang Kristal dengan kulit transparan">
+              </div>
+            </div>
+            <div class="dish__info">
+              <span class="dish__kicker t-label-md">KUKUS KLASIK<span class="only-md"> • 4 PCS / PORSI</span></span>
+              <div class="dish__head">
+                <h3 class="dish__name">Hakau Udang Kristal</h3>
+                <span class="dish__price tabular">Rp28.000</span>
+              </div>
+              <p class="dish__desc t-body-sm pretty">
+                <span class="only-md">Kulit tang mien transparan kenyal membungkus udang utuh manis alami dengan sentuhan minyak wijen harum.</span>
+                <span class="only-sm">Kulit tang mien transparan isi udang utuh. 4 pcs/porsi.</span>
+              </p>
+              <div class="dish__actions">
+                <button type="button" class="link-detail t-label-lg" data-open-detail="hakau">Lihat Detail</button>
+                <div class="qty" role="group" aria-label="Jumlah Hakau Udang Kristal">
+                  <button type="button" class="qty__btn" data-qty-minus="hakau" aria-label="Kurangi Hakau"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button>
+                  <span class="qty__val tabular" data-qty-display="hakau" aria-hidden="true">0</span>
+                  <button type="button" class="qty__btn qty__btn--plus" data-qty-plus="hakau" aria-label="Tambah Hakau"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Lumpia & Ekado -->
+          <div class="duo">
+            <article class="dish dish--card" data-product data-id="lumpia" data-name="Lumpia Kulit Tahu" data-price="22000" data-category="renyah"
+                     data-detail="Gulungan kembang tahu renyah berisi udang, ayam, dan daun kucai wangi. Isi 3 pcs/porsi.">
+              <div class="dish__media" data-tilt>
+                <div class="media media--warm shadow-warm" data-placeholder="Lumpia Kulit Tahu">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCHHflsWFTMERD3HXZCstT1VIBSu6MrSn8hNt372ZzzmiCPjJYGHLV6-r54fZDqlOBuU1bP_WtzmOZKbcaC4xj2jq_2dFlvWgMH94MZtoiUMgLf6FciS34TYWLwqJGhOIuJDAgZZKShSaVSHqpDyvidBKxeC_2f9ohXTKeZ6OS_WnB92Z8eCA1JySai6sIK_HW1-c-2RY29Tk4eUAXmzKPTQqqS1cVsiyVvNI02l-W2t6UaqnLTkMwxMz6hVpu7yo-F" data-local="assets/img/menu_lumpia_kulit_tahu.jpg" width="800" height="600" loading="lazy" decoding="async"
+                       alt="Lumpia Kulit Tahu isi udang">
+                </div>
+              </div>
+              <div class="dish__info">
+                <span class="dish__kicker t-label-md">RENYAH &amp; GURIH • 3 PCS</span>
+                <div class="dish__head">
+                  <h3 class="dish__name">Lumpia Kulit Tahu</h3>
+                  <span class="dish__price tabular">Rp22.000</span>
+                </div>
+                <p class="dish__desc t-body-sm">Gulungan kembang tahu renyah berisi udang, ayam, dan daun kucai wangi.</p>
+                <div class="dish__actions">
+                  <button type="button" class="link-detail t-label-lg" data-open-detail="lumpia">Lihat Detail</button>
+                  <div class="qty" role="group" aria-label="Jumlah Lumpia Kulit Tahu">
+                    <button type="button" class="qty__btn" data-qty-minus="lumpia" aria-label="Kurangi Lumpia"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button>
+                    <span class="qty__val tabular" data-qty-display="lumpia" aria-hidden="true">0</span>
+                    <button type="button" class="qty__btn qty__btn--plus" data-qty-plus="lumpia" aria-label="Tambah Lumpia"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="dish dish--card dish--offset" data-product data-id="ekado" data-name="Ekado Puyuh Emas" data-price="20000" data-category="renyah"
+                     data-detail="Kantung tahu keemasan berisi olahan udang lembut dan telur puyuh utuh. Isi 4 pcs/porsi.">
+              <div class="dish__media" data-tilt>
+                <div class="media media--warm shadow-warm" data-placeholder="Ekado Puyuh Emas">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAOPI-fntms1Cz4lZ_cnhqXqnjt-KN4pIJQ8eOv85PlhvlRFvya9q2CFzXMvnNsVOzgDcY-osA7FTe-IetoJwzLwXzfKnTyOwgGZkhn85sE3QLcjF3wWSjWlzZlP78OXtLreRgyb4ubDYtNX4MOqlg_KlMFNSkq4REOZzTy_Os_Kb5PAoJYW63IrGoYcW6AWqFLjKxXvTfB623gEJEMk2a2kluJdbPJH1gs4DYXykS-z6_uaYDbNH5BJkJ7" data-local="assets/img/menu_ekado_puyuh.jpg" width="800" height="600" loading="lazy" decoding="async"
+                       alt="Ekado Telur Puyuh">
+                </div>
+              </div>
+              <div class="dish__info">
+                <span class="dish__kicker t-label-md">FAVORIT KELUARGA • 4 PCS</span>
+                <div class="dish__head">
+                  <h3 class="dish__name">Ekado Puyuh Emas</h3>
+                  <span class="dish__price tabular">Rp20.000</span>
+                </div>
+                <p class="dish__desc t-body-sm">Kantung tahu keemasan berisi olahan udang lembut dan telur puyuh utuh.</p>
+                <div class="dish__actions">
+                  <button type="button" class="link-detail t-label-lg" data-open-detail="ekado">Lihat Detail</button>
+                  <div class="qty" role="group" aria-label="Jumlah Ekado Puyuh Emas">
+                    <button type="button" class="qty__btn" data-qty-minus="ekado" aria-label="Kurangi Ekado"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button>
+                    <span class="qty__val tabular" data-qty-display="ekado" aria-hidden="true">0</span>
+                    <button type="button" class="qty__btn qty__btn--plus" data-qty-plus="ekado" aria-label="Tambah Ekado"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Paket -->
+          <article class="dish dish--package" data-product data-id="paket" data-name="Paket Hangat Keluarga" data-price="95000" data-category="paket"
+                   data-detail="Kombinasi lengkap 8 Siomay Ayam Udang, 4 Hakau Kristal, 4 Lumpia Kulit Tahu, dan 4 Ekado Puyuh + 2 saus.">
+            <div class="dish__media" data-tilt>
+              <div class="media media--warm shadow-warm" data-placeholder="Paket Hangat Keluarga">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBJtyoAalrhii5fGJyxnPTHazsFl4-7rfgZWziOwkZ5xfSWDw8K9PEfvspDGX4U2hpkSdYXO4nv-MScMmCJLxQ3QkQiyQt4Ztq6qaQfQEyD3mL5FvXCCc4UvhxwmeK0X1OTQrdTmWASRYAs4Y3NMa3mV-RBwfBA3AUS6M1rw-r6_AFiNE1TTfeIJ6tpb2Jso7oHhZC1ZXOyckedGfoe1MWMnMPhmaPsf1DtDbBMOMboNHOC379GqgvyWTcpS5k" data-local="assets/img/menu_paket_keluarga.jpg" width="800" height="600" loading="lazy" decoding="async"
+                     alt="Paket Hangat Keluarga 20 pcs dimsum lengkap">
+              </div>
+            </div>
+            <div class="dish__info">
+              <div class="dish__kickrow">
+                <span class="dish__kicker t-label-md only-md">PAKET HEMAT • 20 PCS + 2 SAUS</span>
+                <span class="dish__badge t-label-md">HEMAT 15%</span>
+              </div>
+              <div class="dish__head">
+                <h3 class="dish__name">Paket Hangat Keluarga</h3>
+                <span class="dish__price tabular">Rp95.000</span>
+              </div>
+              <p class="dish__desc t-body-sm pretty">
+                <span class="only-md">Kombinasi lengkap 8 Siomay Ayam Udang, 4 Hakau Kristal, 4 Lumpia Kulit Tahu, dan 4 Ekado Puyuh lengkap dengan chili oil &amp; dimsum sauce.</span>
+                <span class="only-sm">20 pcs komplit + 2 saus. Gratis 1 Jar Chili Oil s/d 31 Des 2026.</span>
+              </p>
+              <div class="dish__actions">
+                <button type="button" class="link-detail t-label-lg" data-open-detail="paket"><span class="only-md">Lihat Detail Paket</span><span class="only-sm">Lihat Detail</span></button>
+                <div class="qty" role="group" aria-label="Jumlah Paket Hangat Keluarga">
+                  <button type="button" class="qty__btn" data-qty-minus="paket" aria-label="Kurangi Paket"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button>
+                  <span class="qty__val tabular" data-qty-display="paket" aria-hidden="true">0</span>
+                  <button type="button" class="qty__btn qty__btn--plus" data-qty-plus="paket" aria-label="Tambah Paket"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== IV. Promo ===================== -->
+    <section id="promo" class="promo stage-light-low" aria-labelledby="promo-title">
+      <div class="container promo__inner">
+        <div class="promo__copy">
+          <span class="kicker kicker--light t-label-md">PROMO AKHIR BULAN • S/D 31 DESEMBER 2026</span>
+          <h2 id="promo-title" class="t-display-md balance">Gratis 1 Jar Chili Oil untuk Setiap Paket Keluarga</h2>
+          <p class="t-body-lg pretty">WB Dimsum diracik setiap pagi di dapur Kemang Selatan tanpa pengawet. Nikmati kehangatan kukusan bambu bersama keluarga dan klaim bonus chili oil saat konfirmasi di WhatsApp.</p>
+          <a class="btn btn--light btn--lg t-label-lg" href="https://wa.me/6281288994455?text=Halo%20WB%20Dimsum%2C%20saya%20ingin%20klaim%20Promo%20Paket%20Hangat%20Keluarga%20%2B%20Gratis%20Chili%20Oil." target="_blank" rel="noopener noreferrer">
+            <svg class="icon" aria-hidden="true"><use href="#i-tag"/></svg>
+            <span>Klaim Promo via WhatsApp<span class="sr-only"> (membuka tab baru)</span></span>
+          </a>
+        </div>
+        <div class="promo__media" data-tilt>
+          <div class="media media--warm shadow-warm" data-placeholder="Dapur WB Dimsum">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBud4qSiN_7rI_CagBlhXhf3QZZS0sdXzYv0N_48pOavE6B_SYYc-likd-JBRJ3PIxvzSsGtUS2-Tjwcu8H7wS1Wiysuyoup7_OIuGq7rwE8e8IywW_L43hiWwIx7g2KRb-Oun_2Zbr5l31Zj0W4w7B21WubeUswxQI1OA9n-nkXL5gdsNn6-EtH8UX3nThc3bWZAirjhlZ5P5xeED52lvEYqv320_Ae8esZ8-1smtMn-zG9tTG-mdsa2Q7yraR" data-local="assets/img/kitchen_steam.jpg" width="800" height="600" loading="lazy" decoding="async"
+                 alt="Suasana dapur WB Dimsum dengan klakat bambu mengepul hangat">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="band band--to-dark" aria-hidden="true"></div>
+  </main>
+
+  <!-- ===================== V. Footer / Kontak ===================== -->
+  <footer id="kontak" class="site-footer stage-dark" aria-labelledby="footer-title">
+    <div class="container">
+      <div class="site-footer__top">
+        <div class="site-footer__cta">
+          <h2 id="footer-title" class="t-display-md balance">Hangat di Meja, Praktis di Genggaman.</h2>
+          <p class="t-body-lg">Siap memesan? Susun pesananmu di menu atau langsung hubungi gerai kami melalui WhatsApp resmi.</p>
+          <div class="site-footer__actions">
+            <a class="btn btn--dark t-label-lg" href="https://wa.me/6281288994455?text=Halo%20WB%20Dimsum%2C%20saya%20ingin%20memesan%20dimsum." target="_blank" rel="noopener noreferrer">
+              <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>
+              <span>Chat WhatsApp (+62 812-8899-4455)<span class="sr-only"> (membuka tab baru)</span></span>
+            </a>
+            <a class="btn btn--outline t-label-lg" href="https://maps.google.com/?q=Kemang+Selatan+Jakarta" target="_blank" rel="noopener noreferrer">
+              <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
+              <span>Buka Google Maps<span class="sr-only"> (membuka tab baru)</span></span>
+            </a>
+          </div>
+        </div>
+
+        <dl class="info-grid">
+          <div class="info-item">
+            <dt class="t-label-md">ALAMAT GERAI</dt>
+            <dd class="t-body-md">Jl. Kemang Selatan VIII No. 14, Jakarta Selatan</dd>
+          </div>
+          <div class="info-item">
+            <dt class="t-label-md">JAM OPERASIONAL</dt>
+            <dd class="t-body-md tabular">Setiap Hari<br>10:00 – 21:30 WIB</dd>
+          </div>
+          <div class="info-item">
+            <dt class="t-label-md">WHATSAPP RESMI</dt>
+            <dd class="t-body-md tabular"><a href="https://wa.me/6281288994455" target="_blank" rel="noopener noreferrer" class="link-inline">+62 812-8899-4455<span class="sr-only"> (membuka tab baru)</span></a></dd>
+          </div>
+          <div class="info-item">
+            <dt class="t-label-md">MEDIA SOSIAL</dt>
+            <dd class="t-body-md">Instagram &amp; TikTok @wbdimsum.jkt</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="site-footer__bottom">
+        <span class="copy t-body-sm">© 2026 WB Dimsum.</span>
+        <span class="tag t-label-md">ARTISAN STEAMED EXPERIENCE</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== Bubble & Popup ringkasan pesanan ===================== -->
+  <button id="order-bubble" type="button" class="order-bubble" aria-controls="order-drawer" aria-expanded="false" aria-label="Buka ringkasan pesanan (1 porsi)">
+    <svg class="icon order-bubble__icon" aria-hidden="true"><use href="#i-bag"/></svg>
+    <span id="bubble-count" class="order-bubble__badge tabular" aria-hidden="true">1</span>
+  </button>
+
+  <aside id="order-drawer" class="drawer" role="dialog" aria-label="Ringkasan pesanan" tabindex="-1" hidden>
+    <div class="drawer__head">
+      <div>
+        <span class="t-label-md">RINGKASAN PESANAN</span>
+        <span id="drawer-total" class="t-title-lg tabular">Rp24.000</span>
+      </div>
+      <button id="drawer-close" type="button" class="icon-btn drawer__close" aria-label="Tutup ringkasan pesanan">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <div id="drawer-body" class="drawer__body">
+      <ul id="order-list" class="order-list"></ul>
+      <p id="order-empty" class="order-empty t-body-sm" hidden>Belum ada menu dipilih.</p>
+      <a id="wa-checkout" class="btn btn--light t-label-lg" href="https://wa.me/6281288994455" target="_blank" rel="noopener noreferrer">
+        <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>
+        <span>Kirim Pesanan via WhatsApp<span class="sr-only"> (membuka tab baru)</span></span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Pengumuman untuk pembaca layar -->
+  <p id="cart-status" class="sr-only" role="status" aria-live="polite"></p>
+
+  <!-- ===================== Detail produk ===================== -->
+  <dialog id="detail-dialog" class="dialog" aria-labelledby="dlg-title">
+    <div class="dialog__panel">
+      <div class="media media--warm" id="dlg-media" data-placeholder="">
+        <img id="dlg-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="800" height="600">
+      </div>
+      <button id="dlg-close" type="button" class="dialog__close" aria-label="Tutup detail produk">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+      <div class="dialog__body">
+        <div class="dialog__title-row">
+          <h3 id="dlg-title" class="t-headline-md">Detail menu</h3>
+          <span id="dlg-price" class="dialog__price t-title-lg tabular"></span>
+        </div>
+        <p id="dlg-desc" class="dialog__desc t-body-md"></p>
+        <div class="dialog__foot">
+          <button id="dlg-add" type="button" class="btn btn--light t-label-lg">Tambah ke Pesanan</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- GSAP 3.15.1: CDN dengan SRI; bila gagal/terblokir, js/motion.js memuat salinan lokal di vendor/ -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" integrity="sha384-3vCAhD+a3BOliP3QqjQINn6ZWiZxoqu0WFxX5ZQZgqekDZuSb1mJBrrLMmu94H8f" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" integrity="sha384-H2WL1iy/jKQQ7MTHU2hskZKNHTYWWD/KgKE1vCNnaWY8An2ESTh23KN/fTp8XS3j" crossorigin="anonymous" defer></script>
+
+  <script src="js/cart.js" defer></script>
+  <script src="js/menu.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/steam.js" defer></script>
+  <script src="js/tilt.js" defer></script>
+  <script src="js/motion.js" defer></script>
+  <script src="js/api.js" defer></script>
+</body>
+</html>

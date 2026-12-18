@@ -1,0 +1,71 @@
+/* ==========================================================================
+   WB Dimsum — gaya pendukung motion & 3D
+   Semua keadaan awal animasi diterapkan oleh JavaScript (GSAP), bukan CSS,
+   sehingga tanpa JS atau dengan prefers-reduced-motion konten tetap terlihat penuh.
+   ========================================================================== */
+
+/* Kanvas uap: di antara foto dan teks */
+.hero__steam {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Kilap kursor pada kartu foto yang bisa di-tilt */
+.media__glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.34), transparent 58%);
+  mix-blend-mode: soft-light;
+  transition: opacity 250ms var(--ease-state);
+}
+
+/* Cahaya "matahari terbit" di pita transisi gelap ↔ terang (di-scrub oleh GSAP lewat --glow) */
+.band {
+  position: relative;
+  overflow: hidden;
+}
+.band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--glow, 0);
+  background: radial-gradient(70% 140% at 50% 55%, rgba(224, 122, 56, 0.5), rgba(224, 122, 56, 0) 70%);
+}
+
+/* Cadangan tanpa GSAP: reveal sederhana via IntersectionObserver (kelas diberi oleh motion.js) */
+.fx-io [data-fx] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 700ms var(--ease-camera),
+    transform 700ms var(--ease-camera);
+}
+.fx-io [data-fx].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .hero__steam {
+    display: none;
+  }
+  .fx-io [data-fx] {
+    opacity: 1;
+    transform: none;
+  }
+}
