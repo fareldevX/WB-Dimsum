@@ -10,7 +10,7 @@ Aplikasi web **WB Dimsum** terdiri dari frontend statis (`frontend/`) dan REST A
 │   └── index_test.go     # Unit test handler Vercel
 ├── backend/
 │   └── cmd/api/main.go   # Entrypoint server Go standalone
-├── internal/
+├── pkg/
 │   ├── dimsum/           # Model, embedded dimsum.json, repository, handler
 │   └── server/           # Konfigurasi Fiber, middleware CORS, & routing
 ├── frontend/             # Website statis (HTML, CSS, JS, assets)
@@ -18,6 +18,8 @@ Aplikasi web **WB Dimsum** terdiri dari frontend statis (`frontend/`) dan REST A
 ├── go.sum
 └── vercel.json           # Routing /api/* ke Go serverless & outputDirectory frontend
 ```
+
+> **Catatan:** kode Go bersama sengaja berada di `pkg/`, bukan `internal/`. Vercel membangun `api/index.go` sebagai paket `handler/api` (di luar path modul `wb-dimsum-api`), sehingga Go menolak impor dari `internal/` dengan error `use of internal package ... not allowed`.
 
 ## Deploy ke Vercel (Production)
 

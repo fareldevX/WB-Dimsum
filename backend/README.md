@@ -26,7 +26,7 @@ Lihat `.env.example`:
 - `APP_ENV` (default: `production`)
 - `PORT` (default: `8080`)
 - `CORS_ALLOW_ORIGINS` (default: `*`)
-- `DIMSUM_DATA_PATH` (opsional; kosongkan untuk memakai `../internal/dimsum/dimsum.json` yang sudah di-embed)
+- `DIMSUM_DATA_PATH` (opsional; kosongkan untuk memakai `../pkg/dimsum/dimsum.json` yang sudah di-embed)
 
 ## Daftar Endpoint
 

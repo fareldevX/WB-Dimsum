@@ -7,7 +7,7 @@ import (
 	"syscall"
 	"time"
 
-	"wb-dimsum-api/internal/server"
+	"wb-dimsum-api/pkg/server"
 )
 
 func main() {

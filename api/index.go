@@ -4,7 +4,7 @@ import (
 	"net/http"
 	"os"
 
-	"wb-dimsum-api/internal/server"
+	"wb-dimsum-api/pkg/server"
 
 	"github.com/gofiber/fiber/v2"
 	"github.com/gofiber/fiber/v2/middleware/adaptor"

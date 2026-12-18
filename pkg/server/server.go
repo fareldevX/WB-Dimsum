@@ -3,7 +3,7 @@ package server
 import (
 	"os"
 
-	"wb-dimsum-api/internal/dimsum"
+	"wb-dimsum-api/pkg/dimsum"
 
 	"github.com/gofiber/fiber/v2"
 	"github.com/gofiber/fiber/v2/middleware/cors"
